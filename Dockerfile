@@ -1,4 +1,4 @@
-FROM golang:1.24
+FROM golang:1.24-alpine
 
 WORKDIR /app
 
@@ -7,6 +7,6 @@ RUN go mod download
 
 COPY *.go ./
 
-RUN CGO_ENABLED=1 GOOS=linux GOARCH=amd64 go build -o parcel-tracker
+RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o parcel-tracker
 
 CMD ["./parcel-tracker"]

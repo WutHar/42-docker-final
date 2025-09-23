@@ -24,6 +24,21 @@ jobs:
     - name: Install dependencies
       run: go mod download
       
+    - name: Create test database
+      run: |
+        cat > init.sql << 'EOF'
+        CREATE TABLE IF NOT EXISTS parcel (
+            number INTEGER PRIMARY KEY AUTOINCREMENT,
+            client INTEGER, 
+            status TEXT,
+            address TEXT,
+            created_at TEXT
+        );
+        EOF
+        sudo apt-get update
+        sudo apt-get install -y sqlite3
+        sqlite3 tracker.db < init.sql
+        
     - name: Run tests
       run: go test -v ./...
 
